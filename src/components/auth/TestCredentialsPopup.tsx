@@ -46,7 +46,7 @@ export default function TestCredentialsPopup({
         title: "Copied!",
         description: `${type === 'email' ? 'Email' : 'Password'} copied to clipboard`,
       })
-    } catch (err) {
+    } catch {
       toast({
         variant: "destructive",
         title: "Failed to copy",
@@ -74,7 +74,7 @@ export default function TestCredentialsPopup({
         <DialogHeader>
           <DialogTitle className="text-2xl">Welcome! 🎉</DialogTitle>
           <DialogDescription className="text-base">
-            We've noticed this is your first time here. To make it easier for you to explore our platform, 
+            We&apos;ve noticed this is your first time here. To make it easier for you to explore our platform, 
             here are test credentials you can use right away!
           </DialogDescription>
         </DialogHeader>
@@ -124,7 +124,7 @@ export default function TestCredentialsPopup({
           <div className="border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-950 p-4 rounded">
             <p className="text-sm text-blue-900 dark:text-blue-100">
               <strong>Note:</strong> These are demo credentials for testing purposes. 
-              You can also create your own account if you'd like to test the full registration process.
+              You can also create your own account if you&apos;d like to test the full registration process.
             </p>
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function TestCredentialsPopup({
               fetch('/api/visitor', { method: 'POST' })
             }}
           >
-            I'll Register Instead
+            I&apos;ll Register Instead
           </Button>
           <Button 
             className="flex-1"

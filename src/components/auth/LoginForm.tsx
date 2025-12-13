@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { z } from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -31,7 +31,11 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>
 
-export default function LoginForm() {
+interface LoginFormProps {
+  defaultCredentials?: { email: string; password: string } | null
+}
+
+export default function LoginForm({ defaultCredentials }: LoginFormProps) {
   const [isLoading, setIsLoading] = useState(false)
   const { toast } = useToast()
   const router = useRouter()
@@ -43,6 +47,14 @@ export default function LoginForm() {
       password: "",
     },
   })
+
+  // Auto-fill credentials when provided from test credentials popup
+  useEffect(() => {
+    if (defaultCredentials) {
+      form.setValue('email', defaultCredentials.email)
+      form.setValue('password', defaultCredentials.password)
+    }
+  }, [defaultCredentials, form])
 
   const onSubmit = async (values: FormData) => {
     setIsLoading(true)

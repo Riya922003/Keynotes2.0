@@ -134,9 +134,6 @@ This project is configured with a professional CI/CD pipeline to ensure code qua
 
 - **Continuous Deployment (CD)**: Handled by Vercel. Every successful push to the main branch is automatically built and deployed to the live environment with zero downtime.
 
-## Test Credentials
-- Email-test12@gmail.com
-- Password= test12@2003
 
 ## Maintainer Contact
 - Email - beesoul98012@gmail.com

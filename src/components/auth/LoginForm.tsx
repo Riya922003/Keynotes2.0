@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
-import { Loader2 } from "lucide-react"
+import { Loader2, Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Form,
@@ -47,6 +47,42 @@ export default function LoginForm({ defaultCredentials }: LoginFormProps) {
       password: "",
     },
   })
+
+  // Test credentials for quick access in the login modal
+  const testEmail = "test12@gmail.com"
+  const testPassword = "test12@2003"
+  const [copiedEmail, setCopiedEmail] = useState(false)
+  const [copiedPassword, setCopiedPassword] = useState(false)
+
+  const copyToClipboard = async (text: string, type: 'email' | 'password') => {
+    try {
+      await navigator.clipboard.writeText(text)
+      if (type === 'email') {
+        setCopiedEmail(true)
+        setTimeout(() => setCopiedEmail(false), 2000)
+      } else {
+        setCopiedPassword(true)
+        setTimeout(() => setCopiedPassword(false), 2000)
+      }
+
+      toast({
+        title: 'Copied!',
+        description: `${type === 'email' ? 'Email' : 'Password'} copied to clipboard`,
+      })
+    } catch {
+      toast({
+        variant: 'destructive',
+        title: 'Failed to copy',
+        description: 'Please copy manually',
+      })
+    }
+  }
+
+  const handleAutoFillLocal = () => {
+    form.setValue('email', testEmail)
+    form.setValue('password', testPassword)
+    toast({ title: 'Credentials filled', description: 'Test credentials have been auto-filled' })
+  }
 
   // Auto-fill credentials when provided from test credentials popup
   useEffect(() => {
@@ -168,6 +204,58 @@ export default function LoginForm({ defaultCredentials }: LoginFormProps) {
               "Login"
             )}
           </Button>
+
+          {/* Inline test credentials for quick access */}
+          <div className="mt-4 space-y-3">
+            <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <span>Test credentials</span>
+              <button
+                type="button"
+                className="text-xs text-primary underline"
+                onClick={handleAutoFillLocal}
+              >
+                Auto-fill
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2">
+              <div className="border rounded-lg p-3 bg-muted/50 flex items-center justify-between">
+                <div>
+                  <div className="text-xs text-muted-foreground">Email</div>
+                  <div className="text-sm font-mono font-semibold">{testEmail}</div>
+                </div>
+                <button
+                  type="button"
+                  className="h-8 w-8 p-0"
+                  onClick={() => copyToClipboard(testEmail, 'email')}
+                >
+                  {copiedEmail ? (
+                    <Check className="h-4 w-4 text-green-500" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+
+              <div className="border rounded-lg p-3 bg-muted/50 flex items-center justify-between">
+                <div>
+                  <div className="text-xs text-muted-foreground">Password</div>
+                  <div className="text-sm font-mono font-semibold">{testPassword}</div>
+                </div>
+                <button
+                  type="button"
+                  className="h-8 w-8 p-0"
+                  onClick={() => copyToClipboard(testPassword, 'password')}
+                >
+                  {copiedPassword ? (
+                    <Check className="h-4 w-4 text-green-500" />
+                  ) : (
+                    <Copy className="h-4 w-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
         </form>
       </Form>
     </div>

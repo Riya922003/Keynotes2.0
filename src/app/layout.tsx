@@ -5,6 +5,7 @@ import ConditionalHeader from "@/components/ConditionalHeader";
 import ConditionalFooter from "@/components/ConditionalFooter";
 import { Toaster } from "@/components/ui/toaster";
 import BackToTop from '@/components/BackToTop';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: "Keynotes",
@@ -30,6 +31,7 @@ export default function RootLayout({
           <Toaster />
           <BackToTop />
         </ClientProviders>
+        <Analytics />
       </body>
     </html>
   );

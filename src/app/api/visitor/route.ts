@@ -36,7 +36,13 @@ export async function GET(request: NextRequest) {
     })
   } catch (error) {
     console.error('Error checking visitor:', error)
-    return NextResponse.json({ error: 'Failed to check visitor' }, { status: 500 })
+    // Return a default response when Redis is unavailable
+    // Assume it's a first visit to show test credentials
+    return NextResponse.json({
+      isFirstVisit: true,
+      ip: getClientIP(request),
+      error: 'Redis unavailable'
+    })
   }
 }
 
@@ -51,6 +57,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true, ip: ip })
   } catch (error) {
     console.error('Error marking visitor:', error)
-    return NextResponse.json({ error: 'Failed to mark visitor' }, { status: 500 })
+    // Return success even if Redis is unavailable
+    return NextResponse.json({ 
+      success: false, 
+      ip: getClientIP(request),
+      error: 'Redis unavailable'
+    })
   }
 }

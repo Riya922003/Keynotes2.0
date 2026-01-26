@@ -35,6 +35,11 @@ export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
 
       try {
         const response = await fetch('/api/visitor')
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`)
+        }
+        
         const data = await response.json()
         
         if (data.isFirstVisit) {
@@ -45,6 +50,10 @@ export default function AuthDialog({ open, onOpenChange }: AuthDialogProps) {
         }
       } catch (error) {
         console.error('Error checking first visit:', error)
+        // If API fails, show test credentials popup as fallback
+        // This ensures new users can still see the test credentials
+        setShowTestCreds(true)
+        localStorage.setItem('hasSeenTestCreds', 'true')
       }
     }
 
